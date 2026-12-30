@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/brand/vortex-tile.svg" width="120" alt="GoWind Kanban｜风行看板" />
+<img src="docs/brand/vortex-tile.svg" width="120" alt="GoWind Kanban" />
 
-# GoWind Kanban｜风行看板
+# GoWind Kanban
 
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Go Version](https://img.shields.io/badge/Go-1.26+-00ADD8?logo=go)](https://go.dev/)
@@ -12,125 +12,125 @@
 [![Last Commit](https://img.shields.io/github/last-commit/tx7do/go-wind-kanban?style=flat-square)](https://github.com/tx7do/go-wind-kanban/commits/main)
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen?style=flat-square)](https://makeapullrequest.com)
 
-[English](./README.en-US.md) | **中文** | [日本語](./README.ja-JP.md)
+**English** | [中文](./README.zh-CN.md) | [日本語](./README.ja-JP.md)
 
 </div>
 
 ---
 
-## 项目亮点
+## Project Highlights
 
-- **微服务 + 单体自由切换**：基于 go-kratos 微服务框架，admin / app / core 三服务通过 gRPC + Gateway 互联，同时支持单体架构模式开发与部署，灵活适配团队规模
-- **企业级 RBAC**：支持多租户、多角色、多部门、菜单 / 按钮 / 数据级权限控制
-- **全栈代码生成**：Protobuf → Go API / Dart 客户端，Ent Schema → ORM，一键脚手架
-- **实时协作**：基于 SSE 与 WebSocket 的一次性 ticket 握手，看板列 / 卡片 / 标签的实时多端同步
-- **跨平台原生客户端**：一套 Flutter 代码编译 iOS / Android / Web / macOS / Windows / Linux，移动端与桌面端自适应布局
+- **Microservices + Monolith, freely switchable**: Built on the go-kratos microservice framework, the admin / app / core services interconnect via gRPC + Gateway, while also supporting monolithic-mode development and deployment to flexibly fit team size
+- **Enterprise-grade RBAC**: Supports multi-tenant, multi-role, multi-department, and menu / button / data-level permission control
+- **Full-stack code generation**: Protobuf → Go API / Dart clients, Ent Schema → ORM, one-click scaffolding
+- **Real-time collaboration**: Real-time multi-device sync of board columns / cards / labels via SSE and WebSocket with one-time ticket handshake
+- **Cross-platform native client**: A single Flutter codebase compiles to iOS / Android / Web / macOS / Windows / Linux, with adaptive mobile and desktop layouts
 
 ---
 
-## 界面预览
+## Screenshots
 
 | | |
 |:---:|:---:|
-| ![登录页](docs/screenshots/login.png) | ![看板管理](docs/screenshots/kanban.png) |
-| *登录页* | *看板管理（看板/列/卡片编排）* |
-| ![App 看板列表](docs/screenshots/app-boards.png) | ![App 看板视图](docs/screenshots/app-kanban.png) |
-| *App 看板列表（Flutter）* | *App 看板视图（待办/进行中/已完成）* |
+| ![Login](docs/screenshots/login.png) | ![Board management](docs/screenshots/kanban.png) |
+| *Login* | *Board management (boards / lists / cards)* |
+| ![App board list](docs/screenshots/app-boards.png) | ![App board view](docs/screenshots/app-kanban.png) |
+| *App board list (Flutter)* | *App board view (todo / in progress / done)* |
 
 
 
-## 技术栈
+## Tech Stack
 
 <table>
-<tr><th>层级</th><th>技术</th></tr>
-<tr><td><strong>后端框架</strong></td><td><code>Golang</code> · <code>go-kratos v2</code> · <code>Protobuf / Buf</code></td></tr>
+<tr><th>Layer</th><th>Technology</th></tr>
+<tr><td><strong>Backend framework</strong></td><td><code>Golang</code> · <code>go-kratos v2</code> · <code>Protobuf / Buf</code></td></tr>
 <tr><td><strong>ORM</strong></td><td><code>Ent</code> · <code>PostgreSQL</code></td></tr>
-<tr><td><strong>中间件</strong></td><td><code>Redis</code> · <code>Etcd</code>（服务发现） · <code>Jaeger</code>（链路追踪）</td></tr>
-<tr><td><strong>认证授权</strong></td><td><code>JWT</code> · <code>RBAC</code></td></tr>
-<tr><td><strong>实时通信</strong></td><td><code>SSE</code>（服务端推送） · <code>WebSocket</code>（一次性 ticket 握手） · <code>Asynq</code>（异步任务）</td></tr>
-<tr><td><strong>Admin 前端</strong></td><td><code>Vue 3</code> · <code>TypeScript</code> · <code>Vite</code> · <code>Ant Design Vue</code> · <code>Vben Admin</code></td></tr>
-<tr><td><strong>App 前端</strong></td><td><code>Flutter</code> · <code>Dart</code> · <code>BLoC / Cubit</code> · <code>go_router</code>（跨平台原生应用）</td></tr>
-<tr><td><strong>部署运维</strong></td><td><code>Docker</code> · <code>Docker Compose</code> · <code>PM2</code> · <code>Swagger UI</code></td></tr>
+<tr><td><strong>Middleware</strong></td><td><code>Redis</code> · <code>Etcd</code> (service discovery) · <code>Jaeger</code> (tracing)</td></tr>
+<tr><td><strong>Auth</strong></td><td><code>JWT</code> · <code>RBAC</code></td></tr>
+<tr><td><strong>Real-time</strong></td><td><code>SSE</code> (server push) · <code>WebSocket</code> (one-time ticket handshake) · <code>Asynq</code> (async tasks)</td></tr>
+<tr><td><strong>Admin frontend</strong></td><td><code>Vue 3</code> · <code>TypeScript</code> · <code>Vite</code> · <code>Ant Design Vue</code> · <code>Vben Admin</code></td></tr>
+<tr><td><strong>App frontend</strong></td><td><code>Flutter</code> · <code>Dart</code> · <code>BLoC / Cubit</code> · <code>go_router</code> (cross-platform native app)</td></tr>
+<tr><td><strong>DevOps</strong></td><td><code>Docker</code> · <code>Docker Compose</code> · <code>PM2</code> · <code>Swagger UI</code></td></tr>
 </table>
 
 ---
 
-## 快速开始
+## Quick Start
 
-### 环境要求
+### Environment Requirements
 
-| 工具 | 版本 |
-|------|------|
+| Tool | Version |
+|------|---------|
 | Go | 1.26+ |
 | Node.js | >= 20.10.0 |
 | pnpm | >= 10.0.0 |
-| Flutter | 3.x（App 客户端开发） |
+| Flutter | 3.x (App client development) |
 | Docker | 20.0+ |
 
-### 环境脚本选型
+### Script Selection
 
-- Linux / macOS 开发环境：`backend/scripts/env/install_unix_dev.sh`
-- Linux / macOS 生产环境：`backend/scripts/env/install_unix_prod.sh`
-- Windows 开发环境：`backend/scripts/env/install_windows_dev.ps1`
+- Linux / macOS dev environment: `backend/scripts/env/install_unix_dev.sh`
+- Linux / macOS production environment: `backend/scripts/env/install_unix_prod.sh`
+- Windows dev environment: `backend/scripts/env/install_windows_dev.ps1`
 
-### Docker 两种部署模式
+### Docker Deployment Modes
 
-- **full_deploy 完整模式**：同步启动中间件 + 后端应用，适用于一键演示、生产部署
-- **libs_only 依赖模式（推荐开发）**：仅启动中间件，应用本地 IDE 运行调试
+- **full_deploy (full mode)**: Starts middleware + backend applications together, suitable for one-click demos and production deployment
+- **libs_only (dependency mode, recommended for dev)**: Starts only middleware; applications run locally in the IDE for debugging
 
-### 后端启动
+### Backend Startup
 
-**Linux / macOS：**
+**Linux / macOS:**
 
 ```shell
-# 赋予脚本执行权限
+# Grant execute permission to scripts
 chmod +x backend/scripts/**/*.sh
 
-# 开发环境（推荐）
+# Development environment (recommended)
 ./backend/scripts/env/install_unix_dev.sh
 ./backend/scripts/docker/libs_only.sh
 
-# 进入对应服务目录运行（admin / app / core）
+# Enter the corresponding service directory to run (admin / app / core)
 cd backend/app/admin/service
 make run
 
-# 生产环境
+# Production environment
 ./backend/scripts/env/install_unix_prod.sh
 ./backend/scripts/docker/full_deploy.sh
 
-# PM2 进程托管（生产进阶）
+# PM2 process supervision (advanced production)
 ./backend/scripts/deploy/pm2_service.sh
 ```
 
-**Windows（PowerShell 管理员）：**
+**Windows (PowerShell as administrator):**
 
 ```powershell
-# 放行脚本策略（首次仅需执行一次）
+# Bypass script policy (run once only)
 Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
 
-# 初始化环境
+# Initialize environment
 .\backend\scripts\env\install_windows_dev.ps1
 
-# 本地开发
+# Local development
 .\backend\scripts\docker\libs_only.ps1
 cd backend\app\admin\service
 make run
 
-# 一键完整部署
+# One-click full deployment
 .\backend\scripts\docker\full_deploy.ps1
 ```
 
-### 前端启动
+### Frontend Startup
 
-前端分管理后台与跨平台客户端两部分，统一存放于 `frontend/` 目录。
+The frontend is split into an admin console and a cross-platform client, both under the `frontend/` directory.
 
-| 前端版本 | 目录 | 启动命令 | 端口 |
-|---------|------|---------|------|
-| Admin（Vue3 Vben） | `frontend/admin` | `pnpm dev:antd` | 5666 |
-| App（Flutter） | `frontend/app/flutter_app` | `flutter run` | — |
+| Frontend | Directory | Command | Port |
+|----------|-----------|---------|------|
+| Admin (Vue3 Vben) | `frontend/admin` | `pnpm dev:antd` | 5666 |
+| App (Flutter) | `frontend/app/flutter_app` | `flutter run` | — |
 
 ```shell
-# Admin 前端
+# Admin frontend
 cd frontend/admin
 pnpm install
 pnpm dev:antd
@@ -138,93 +138,93 @@ pnpm dev:antd
 # Flutter App
 cd frontend/app/flutter_app
 flutter pub get
-flutter run   # 或 flutter run -d chrome / windows
+flutter run   # or flutter run -d chrome / windows
 ```
 
 ---
 
-## 功能列表
+## Feature List
 
-### 组织与权限
+### Organization & Permissions
 
-| 功能 | 说明 |
-|------|-----|
-| 用户管理 | 管理和查询用户，支持按部门联动、禁用 / 启用、重置密码、多角色与多部门配置 |
-| 租户管理 | 管理租户，新增租户后自动初始化租户部门与默认管理员 |
-| 角色管理 | 管理角色与角色分组，设置菜单与数据权限，批量添加和移除成员 |
-| 权限管理 | 管理权限分组、菜单、权限点，树形列表展示 |
-| 组织管理 | 管理组织架构，树形列表展示 |
-| 职位管理 | 用户职务管理，职务可作为用户的一个标签 |
-| 菜单管理 | 配置系统菜单、操作权限与按钮权限标识，包括目录、菜单、按钮 |
-| 接口管理 | 管理接口，用于新增权限点时选择接口，树形列表展示 |
+| Feature | Description |
+|---------|-------------|
+| User management | Manage and query users; supports department-linked views, disable / enable, password reset, multi-role and multi-department configuration |
+| Tenant management | Manage tenants; creating a tenant auto-initializes its department and default administrator |
+| Role management | Manage roles and role groups, set menu and data permissions, batch add and remove members |
+| Permission management | Manage permission groups, menus, and permission points, displayed as trees |
+| Organization management | Manage organizational structure, displayed as a tree |
+| Position management | Manage user job positions; positions can serve as user tags |
+| Menu management | Configure system menus, operation permissions, and button permission identifiers (directory / menu / button) |
+| API management | Manage APIs used for selecting interfaces when adding permission points, displayed as trees |
 
-### 系统功能
+### System Functions
 
-| 功能 | 说明 |
-|------|-----|
-| 看板协作 | 看板、列与卡片的创建 / 编辑 / 拖拽，标签管理，跨端实时同步 |
-| 字典管理 | 管理数据字典大类及其小类，支持联动与导入导出 |
-| 任务调度 | 管理和查看任务及其运行日志，支持启停与立即执行 |
-| 登录策略 | 管理登录限制策略，配置限制类型、方式、值与原因 |
-| 语言管理 | 管理系统支持的多语言，配置语言代码、启用与默认状态 |
+| Feature | Description |
+|---------|-------------|
+| Kanban collaboration | Creation / editing / dragging of boards, columns and cards, label management, real-time cross-device sync |
+| Dictionary management | Manage dictionary categories and their entries, with linking, import and export |
+| Task scheduling | Manage and view tasks and their run logs; supports start / stop and immediate execution |
+| Login policy | Manage login restriction policies, configuring restriction type, mode, value, and reason |
+| Language management | Manage supported languages, configuring language codes, enabled and default states |
 
-### 消息与日志
+### Messages & Logs
 
-| 功能 | 说明 |
-|------|-----|
-| 站内信 | 站内消息管理，支持消息详细查看、删除、标为已读、全部已读 |
-| 登录日志 | 登录日志列表查询，记录登录成功与失败日志 |
-| 操作日志 | 操作日志列表查询，记录用户操作正常与异常日志 |
-| API 日志 | API 日志列表查询，记录请求的操作者、路径、方法与成功状态 |
-| 数据日志 | 数据访问日志列表查询，记录数据访问行为 |
-| 权限日志 | 权限变更日志列表查询，记录权限变更操作 |
+| Feature | Description |
+|---------|-------------|
+| Internal message | Internal message management; supports detail view, delete, mark-as-read, and mark-all-read |
+| Login log | Login log query; records successful and failed logins |
+| Operation log | Operation log query; records normal and abnormal user operations |
+| API log | API log query; records the operator, path, method, and success status of requests |
+| Data log | Data access log query; records data access behavior |
+| Permission log | Permission change log query; records permission change operations |
 
-### 个人中心
+### Personal Center
 
-| 功能 | 说明 |
-|------|-----|
-| 个人中心 | 个人信息展示和修改，查看最后登录信息，密码修改等功能 |
+| Feature | Description |
+|---------|-------------|
+| Personal center | View and edit personal info, view last login info, change password |
 
 ---
 
-## 项目结构
+## Project Structure
 
 ```
 go-wind-kanban/
-├── backend/                        # 后端项目
-│   ├── api/                        # Protobuf API 定义与生成代码
-│   │   ├── protos/                 # .proto 源文件（按领域分层）
-│   │   └── gen/go/                 # buf 生成的 Go 代码
-│   ├── app/                        # 服务应用
-│   │   ├── admin/service/          # Admin 服务（管理后台 API）
-│   │   ├── app/service/            # App 服务（客户端 API + WebSocket）
-│   │   └── core/service/           # Core 服务（业务核心，看板域）
-│   │       └── internal/data/ent/  # Ent ORM 生成代码（board/card/column/label）
-│   ├── pkg/                        # 公共包
-│   ├── scripts/                    # 部署脚本（env/docker/deploy）
-│   └── sql/                        # 初始化 SQL 文件
+├── backend/                        # Backend project
+│   ├── api/                        # Protobuf API definitions and generated code
+│   │   ├── protos/                 # .proto sources (layered by domain)
+│   │   └── gen/go/                 # buf-generated Go code
+│   ├── app/                        # Service applications
+│   │   ├── admin/service/          # Admin service (admin console API)
+│   │   ├── app/service/            # App service (client API + WebSocket)
+│   │   └── core/service/           # Core service (business core, kanban domain)
+│   │       └── internal/data/ent/  # Ent ORM generated code (board/card/column/label)
+│   ├── pkg/                        # Common packages
+│   ├── scripts/                    # Deployment scripts (env/docker/deploy)
+│   └── sql/                        # Initialization SQL files
 ├── frontend/
-│   ├── admin/                      # Admin 前端（Vue 3 + Vben Admin）
-│   └── app/flutter_app/            # App 客户端（Flutter 跨平台原生应用）
-└── docs/                           # 项目文档
+│   ├── admin/                      # Admin frontend (Vue 3 + Vben Admin)
+│   └── app/flutter_app/            # App client (Flutter cross-platform native app)
+└── docs/                           # Project documentation
 ```
 
 ---
 
-## 社区与贡献
+## Community & Contribution
 
-欢迎参与 GoWind Kanban 的建设。以下文档说明如何贡献代码、报告问题：
+Contributions to GoWind Kanban are welcome. The following docs describe how to contribute code and report issues:
 
-- [后端开发规范](./backend/AGENTS.md) —— Kratos / Protobuf / Ent 代码生成约定
-- [前端开发规范](./frontend/admin/AGENTS.md) —— Admin 前端架构与约定
-- [Flutter 开发规范](./frontend/app/flutter_app/AGENTS.md) —— App 客户端架构与约定
+- [Backend conventions](./backend/AGENTS.md) — Kratos / Protobuf / Ent code generation conventions
+- [Frontend conventions](./frontend/admin/AGENTS.md) — Admin frontend architecture and conventions
+- [Flutter conventions](./frontend/app/flutter_app/AGENTS.md) — App client architecture and conventions
 
-## 联系我们
+## Contact
 
-- 微信个人号：`yang_lin_bo`（备注：`go-wind-kanban`）
+- WeChat: `yang_lin_bo` (note: `go-wind-kanban`)
 
-## 致谢
+## Acknowledgments
 
 [![JetBrains](https://resources.jetbrains.com/storage/products/company/brand/logos/jb_beam.svg)](https://jb.gg/OpenSource)
 
-感谢 JetBrains 提供免费的 GoLand & WebStorm 开源授权。
+Thanks to JetBrains for providing free GoLand & WebStorm open-source licenses.
