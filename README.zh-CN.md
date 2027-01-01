@@ -4,6 +4,8 @@
 
 # GoWind Kanban｜风行看板
 
+**团队实时协作看板：SSE + WebSocket 多端实时同步、企业级 RBAC，一套 Flutter 代码覆盖六端**
+
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Go Version](https://img.shields.io/badge/Go-1.26+-00ADD8?logo=go)](https://go.dev/)
 [![Vue](https://img.shields.io/badge/Vue-3.x-4FC08D?logo=vuedotjs)](https://vuejs.org/)

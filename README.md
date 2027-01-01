@@ -4,6 +4,8 @@
 
 # GoWind Kanban
 
+**Real-time collaborative kanban for teams: SSE + WebSocket live sync, enterprise RBAC, one Flutter codebase for six platforms**
+
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Go Version](https://img.shields.io/badge/Go-1.26+-00ADD8?logo=go)](https://go.dev/)
 [![Vue](https://img.shields.io/badge/Vue-3.x-4FC08D?logo=vuedotjs)](https://vuejs.org/)
